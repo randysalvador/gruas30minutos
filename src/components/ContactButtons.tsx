@@ -1,6 +1,9 @@
 import { LoaderCircle, MessageCircle, Phone } from "lucide-react";
 import { SITE_CONFIG } from "../config/siteData";
 import { useWhatsappWithLocation } from "../hooks/useWhatsappWithLocation";
+declare global {
+  interface Window { gtag?: (...args: unknown[]) => void }
+}
 
 type Size = "lg" | "md" | "bar";
 
@@ -34,13 +37,20 @@ export function CallButton({ size = "lg", label, sublabel, className = "" }: Pro
     </a>
   );
 }
-
 export function WhatsappButton({ size = "lg", label, className = "" }: Props) {
   const { send, isLocating } = useWhatsappWithLocation();
+
+  const handleClick = () => {
+    window.gtag?.("event", "conversion", {
+      send_to: "AW-18493553678/gw8sCJ7_8pIdEI74tPJE",
+    });
+    send();
+  };
+
   return (
     <button
       type="button"
-      onClick={send}
+      onClick={handleClick}
       disabled={isLocating}
       aria-busy={isLocating}
       className={`${base} ${sizes[size]} bg-wa text-wa-ink hover:bg-[#3ee07a] disabled:opacity-90 ${className}`}
