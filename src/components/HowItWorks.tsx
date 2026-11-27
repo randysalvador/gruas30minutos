@@ -1,10 +1,10 @@
 import { motion } from "framer-motion";
-import { SITE_CONFIG } from "../config/siteData";
+import { usePhoneNumber } from "../hooks/usePhoneNumber";
 
-const STEPS = [
+const getSteps = (phoneDisplay: string) => [
   {
     title: "Contáctanos",
-    text: `Envía tu ubicación por WhatsApp o llama directamente al ${SITE_CONFIG.phoneFormatted}.`,
+    text: `Envía tu ubicación por WhatsApp o llama directamente al ${phoneDisplay}.`,
   },
   {
     title: "Cotización inmediata",
@@ -17,6 +17,7 @@ const STEPS = [
 ];
 
 export default function HowItWorks() {
+  const STEPS = getSteps(usePhoneNumber().display);
   return (
     <section id="como-funciona" aria-labelledby="como-titulo">
       <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">

@@ -1,6 +1,7 @@
 import { Phone } from "lucide-react";
-import { NAV_LINKS, SITE_CONFIG } from "../config/siteData";
+import { NAV_LINKS } from "../config/siteData";
 import ThemeToggle from "./ThemeToggle";
+import { usePhoneNumber } from "../hooks/usePhoneNumber";
 
 export function LiveBadge() {
   return (
@@ -15,6 +16,7 @@ export function LiveBadge() {
 }
 
 export default function Navbar() {
+  const phone = usePhoneNumber();
   return (
     <header className="sticky top-0 z-40 border-b border-borde bg-fondo/95 backdrop-blur supports-[backdrop-filter]:bg-fondo/85">
       <nav
@@ -49,12 +51,12 @@ export default function Navbar() {
           </span>
           <ThemeToggle />
           <a
-            href={SITE_CONFIG.telHref}
+            href={phone.tel}
             className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-alerta px-3 font-display text-lg font-bold text-tinta sm:px-4"
-            aria-label={`Llamar al ${SITE_CONFIG.phoneFormatted}`}
+            aria-label={`Llamar al ${phone.display}`}
           >
             <Phone aria-hidden className="size-5" strokeWidth={2.5} />
-            <span className="hidden sm:inline">{SITE_CONFIG.phoneFormatted}</span>
+            <span className="hidden sm:inline">{phone.display}</span>
           </a>
         </div>
       </nav>

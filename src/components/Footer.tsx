@@ -1,6 +1,8 @@
 import { NAV_LINKS, SITE_CONFIG } from "../config/siteData";
+import { usePhoneNumber } from "../hooks/usePhoneNumber";
 
 export default function Footer() {
+  const phone = usePhoneNumber();
   const year = new Date().getFullYear();
   return (
     <footer className="border-t border-borde">
@@ -15,8 +17,8 @@ export default function Footer() {
           <ul className="mt-3 space-y-2 text-suave">
             <li>
               Teléfono y WhatsApp:{" "}
-              <a href={SITE_CONFIG.telHref} className="font-semibold text-acento hover:underline">
-                {SITE_CONFIG.phoneFormatted}
+              <a href={phone.tel} className="font-semibold text-acento hover:underline">
+                {phone.display}
               </a>
             </li>
             <li>Horario: 24 horas, los 365 días del año</li>

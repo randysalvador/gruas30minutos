@@ -93,6 +93,20 @@
     gtag('js', new Date());
     gtag('config', 'AW-18493553678');
 
+    // Llamadas reales desde el sitio web (número de reenvío de Google, cuenta llamadas de 60 s o más).
+    // Si el visitante viene de un anuncio, Google entrega un número de reenvío y la app de React
+    // lo muestra en todos los botones y textos del teléfono (ver src/hooks/usePhoneNumber.ts).
+    gtag('config', 'AW-18493553678/CGlFCP-SuMAdEI74tPJE', {
+      'phone_conversion_number': '55 2709 3155',
+      'phone_conversion_callback': function (formattedNumber, mobileNumber) {
+        var digits = String(mobileNumber || formattedNumber || '').replace(/[^\d+]/g, '');
+        if (!digits) return;
+        if (digits.charAt(0) !== '+') digits = '+52' + digits.replace(/^52/, '');
+        window.__gfnPhone = { display: String(formattedNumber), tel: 'tel:' + digits };
+        window.dispatchEvent(new Event('gfn-phone'));
+      }
+    });
+
     document.addEventListener('click', function (e) {
       var link = e.target.closest('a');
       if (!link) return;
@@ -112,4 +126,4 @@
   <script type="module" src="/src/main.tsx"></script>
 </body>
 
-</html>
+</html>

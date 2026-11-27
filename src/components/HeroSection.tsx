@@ -2,6 +2,7 @@ import { ArrowUpRight } from "lucide-react";
 import { SITE_CONFIG } from "../config/siteData";
 import { CallButton, WhatsappButton } from "./ContactButtons";
 import { LiveBadge } from "./Navbar";
+import { usePhoneNumber } from "../hooks/usePhoneNumber";
 
 /**
  * Tarjeta de cobertura con el lenguaje de las señales informativas de
@@ -40,6 +41,7 @@ function CoverageSign() {
 }
 
 export default function HeroSection() {
+  const phone = usePhoneNumber();
   return (
     <section id="inicio" className="relative overflow-hidden">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 pt-8 pb-14 sm:px-6 sm:pt-14 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:gap-14 lg:pb-20">
@@ -69,8 +71,8 @@ export default function HeroSection() {
 
           <p className="mt-6 font-display text-2xl font-semibold text-texto">
             <span className="text-suave">Línea directa: </span>
-            <a href={SITE_CONFIG.telHref} className="text-acento underline-offset-4 hover:underline">
-              {SITE_CONFIG.phoneFormatted}
+            <a href={phone.tel} className="text-acento underline-offset-4 hover:underline">
+              {phone.display}
             </a>
           </p>
         </div>

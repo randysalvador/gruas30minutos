@@ -1,6 +1,7 @@
 import { LoaderCircle, MessageCircle, Phone } from "lucide-react";
 import { SITE_CONFIG } from "../config/siteData";
 import { useWhatsappWithLocation } from "../hooks/useWhatsappWithLocation";
+import { usePhoneNumber } from "../hooks/usePhoneNumber";
 declare global {
   interface Window { gtag?: (...args: unknown[]) => void }
 }
@@ -19,18 +20,21 @@ const base =
 type Props = { size?: Size; label?: string; sublabel?: string; className?: string };
 
 export function CallButton({ size = "lg", label, sublabel, className = "" }: Props) {
+  const phone = usePhoneNumber();
+  // Si el sublabel es el número del negocio, mostramos el número vigente (puede ser el de reenvío de Google).
+  const shownSublabel = sublabel === SITE_CONFIG.phoneFormatted ? phone.display : sublabel;
   return (
     <a
-      href={SITE_CONFIG.telHref}
+      href={phone.tel}
       className={`${base} ${sizes[size]} bg-alerta text-tinta hover:bg-[#ff7d1f] ${className}`}
-      aria-label={`Llamar al ${SITE_CONFIG.phoneFormatted}`}
+      aria-label={`Llamar al ${phone.display}`}
     >
       <Phone aria-hidden className="size-[1.15em] shrink-0" strokeWidth={2.5} />
       <span className="flex flex-col items-start leading-none">
         <span className="whitespace-nowrap">{label ?? "Llamar por teléfono"}</span>
-        {sublabel && (
+        {shownSublabel && (
           <span className="mt-1 font-sans text-sm font-semibold tracking-normal whitespace-nowrap">
-            {sublabel}
+            {shownSublabel}
           </span>
         )}
       </span>
